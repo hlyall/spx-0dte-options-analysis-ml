@@ -110,14 +110,14 @@ The default view attempts the enabled public sources. Choose **Synthetic demo** 
 
 ## Included features
 
-- SPX/SPY price context and completed-bar historical playback.
+- Full-width SPX candlestick chart, 5-minute default with a 1-minute switch, a prominent latest-observed-close badge, and completed-bar historical playback.
 - Reused, inspectable market-structure and premium-behavior calculations.
 - Current and previous detected playbook, EMA retest observations and reversal attention.
 - Descriptive range states: inside, gap above, gap below, upper extension, lower extension and two-sided expansion.
 - Option-chain tables, a declared gamma proxy, a descending-strike Gamma/OI ladder, and a multi-leg expiration-payoff laboratory.
 - Eleven-sector context, oil/yield observations and rule-based news routing.
 - Optional frozen model bundles with explicit validity and input-quality checks.
-- Source identity, observation times, delays, availability and capability limits.
+- Source identity, observation times, delays, availability and capability limits; retained observations are explicitly held during failed refreshes or view changes.
 - Shared provider plugins and a separate resumable historical downloader.
 
 See the [dashboard documentation](docs/dashboard.md) for feature parity, calendar configuration, model loading and migration boundaries. A feature can be present in code while remaining unavailable until its data or model requirements are met. The compact companion is not a pixel-for-pixel copy of the private application.

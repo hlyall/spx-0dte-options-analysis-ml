@@ -24,11 +24,31 @@ export function buildLadder({chain=[],spot,spotTime,cutoffIso,date,mode='gamma'}
  return {mode,rows,spot:anchor,cutoffIso,complete:rows.filter(r=>finite(r.net)).length};
 }
 const format=value=>!finite(value)?'—':value.toLocaleString('en-US',{notation:Math.abs(value)>=10000?'compact':'standard',maximumFractionDigits:1});
+const price=value=>!finite(value)?'—':value.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+
+/** Summarize only complete displayed pairs; omitted contracts can change the sign. */
+export function ladderSummary(view={}) {
+ const mode=view.mode==='oi'?'oi':'gamma',rows=Array.isArray(view.rows)?view.rows:[];
+ const included=rows.filter(row=>finite(row.call)&&finite(row.put)&&finite(row.net));
+ const total=rows.length,complete=included.length,partial=complete<total;
+ const sum=included.reduce((value,row)=>value+row.net,0);
+ const value=complete&&finite(sum)?sum:null;
+ const sign=value===null?'unknown':mode==='oi'?'unsigned':value>0?'positive':value<0?'negative':'balanced';
+ const label=mode==='oi'?'Displayed-window total OI':'Displayed-window net gamma proxy';
+ const interpretation=value===null?'No complete eligible strike pairs; the combined value is unavailable.'
+  :mode==='oi'?'Unsigned contract inventory; it does not establish buyer direction or dealer gamma.'
+   :sign==='positive'?'Positive proxy: potential dampening under the assumed dealer sign; not a price forecast.'
+    :sign==='negative'?'Negative proxy: potential amplification under the assumed dealer sign; not a price forecast.'
+     :'Balanced proxy: included call and put exposure offsets; this does not establish a quiet market.';
+ const coverage=`${complete}/${total} displayed strike pairs eligible · observed window only; full-chain coverage unverified.`;
+ return {mode,value,sign,label,interpretation,complete,total,partial,coverage};
+}
 export function ladderMarkup(view){
  const {rows,mode}=view,oi=mode==='oi',units=oi?'contracts':'$ / 1% SPX move';
  if(!rows.length)return '<div class="empty">No eligible same-expiry option chain. Select Synthetic demo to explore the ladder.</div>';
+ const summary=ladderSummary(view),signedValue=summary.value===null?'—':`${!oi&&summary.value>0?'+':''}${format(summary.value)}`;
  const max=Math.max(1,...rows.flatMap(r=>[r.call,r.put,r.net]).filter(finite).map(Math.abs));
  const cell=value=>`<td class="ladder-cell" style="background:${!finite(value)?'var(--input)':`color-mix(in srgb, ${oi?'var(--gold)':value<0?'var(--red)':'var(--cyan)'} ${Math.round(12+48*Math.sqrt(Math.abs(value)/max))}%, var(--panel))`}" title="${finite(value)?esc(value+' '+units):'Missing, duplicate or ineligible input'}">${format(value)}</td>`;
  const nearest=view.spot===null?null:rows.reduce((best,r)=>Math.abs(r.strike-view.spot)<Math.abs(best.strike-view.spot)?r:best).strike;
- return `<p class="quiet">${view.complete}/${rows.length} complete strike pairs · ${units}${view.spot===null?' · SPX anchor unavailable':` · SPX ${format(view.spot)}`}</p><div class="table-scroll ladder-scroll"><table aria-label="${oi?'Open interest':'Gamma proxy'} ladder by descending strike"><thead><tr><th>Strike</th><th>${oi?'Call OI':'Call +'}</th><th>${oi?'Total OI':'Net proxy'}</th><th>${oi?'Put OI':'Put −'}</th></tr></thead><tbody>${rows.map(r=>`<tr class="${r.strike===nearest?'ladder-spot':''}"><td>${format(r.strike)}${r.strike===nearest?' ◂ SPX':''}</td>${cell(r.call)}${cell(r.net)}${cell(r.put)}</tr>`).join('')}</tbody></table></div><p class="footnote">${oi?'Unsigned open interest; not buyer direction.':'Call-positive / put-negative gamma × OI × 100 × SPX² × 1%. This is an assumed exposure proxy, not observed dealer inventory.'} Up to 21 nearest strikes; shaded cells scale within this view. — means unknown, never zero. Snapshot cutoff: ${esc(view.cutoffIso||'unavailable')}.</p>`;
+ return `<div class="ladder-summary ${summary.sign}"><div><span class="ladder-summary-label">${summary.label}</span><strong class="ladder-summary-value">${signedValue} <small>${units}</small></strong></div><span class="ladder-spot-price">${view.spot===null?'SPX anchor unavailable':`SPX ${price(view.spot)}`}</span><p class="ladder-summary-note">${summary.interpretation}${summary.partial?' Ineligible pairs are omitted; their exposure could change this reading.':''}</p></div><p class="quiet">${summary.coverage}</p><div class="table-scroll ladder-scroll"><table aria-label="${oi?'Open interest':'Gamma proxy'} ladder by descending strike"><thead><tr><th>Strike</th><th>${oi?'Call OI':'Call +'}</th><th>${oi?'Total OI':'Net proxy'}</th><th>${oi?'Put OI':'Put −'}</th></tr></thead><tbody>${rows.map(r=>`<tr class="${r.strike===nearest?'ladder-spot':''}"><td>${price(r.strike)}${r.strike===nearest?' ◂ SPX':''}</td>${cell(r.call)}${cell(r.net)}${cell(r.put)}</tr>`).join('')}</tbody></table></div><p class="footnote">${oi?'Unsigned open interest; not buyer direction.':'Call-positive / put-negative gamma × OI × 100 × SPX² × 1%. This is an assumed exposure proxy, not observed dealer inventory.'} Up to 21 nearest strikes; shaded cells scale within this view. — means unknown, never zero. Snapshot cutoff: ${esc(view.cutoffIso||'unavailable')}.</p>`;
 }
