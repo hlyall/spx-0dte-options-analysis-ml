@@ -24,6 +24,31 @@ Open the printed local address. Root commands load a local `.env` file when pres
 
 Select a view, then refresh. Demo/replay have a date, a minute slider and a play/pause control. Connected data refreshes at most once per minute while the tab is visible. A server cache also limits duplicate requests. Demo uses an invented October 1, 2026 session; moving its date control does not create real history.
 
+## Price chart and retained observations
+
+The session chart spans the available width above the supporting panels. It
+defaults to completed five-minute candles, with a one-minute switch, and uses a
+480-pixel plot on wider containers or 360 pixels on narrow ones. Five-minute
+candles require five valid, unique, contiguous source minutes aligned to the
+cash open. Gaps remain gaps and partial candles are withheld. The underlying
+analysis still uses one-minute observations. Daily fallback remains explicitly
+daily and disables the intraday interval controls.
+
+A filled gold badge marks the latest eligible one-minute close, independently
+of the last completed five-minute candle. It retains the original source
+timestamp and does not imply a current executable quote. Prior levels outside
+the visible price range are clipped instead of compressing the candle scale.
+This chart has no Hall/Walnut overlay, buyer/seller zones or inferred targets.
+
+Refreshing preserves displayed values and their original source clocks. A
+small view-status label identifies pending/held readings. Failed refreshes and
+unsuccessful mode/date/cutoff changes explicitly label the retained view and
+hold current signals and title alerts. A successful fetch is labeled loaded,
+not live; provider delays and the original freshness checks still apply. An
+older response cannot overwrite a newly requested playback cutoff. During a
+same-view refresh, an existing reversal banner remains marked as earlier
+context rather than repeatedly disappearing and reappearing.
+
 The app includes price/context charts, current and last detected playbooks, premium z-score, EMA retests, conditional gamma exposure, a rolling sector network, news routes, an options chain and an editable expiration-payoff laboratory. A detected eligible reversal changes the page theme immediately; confirmation remains a separate entry gate. A hidden connected-feed tab flashes its title when a reversal is detected, except when reduced motion is requested. Demo and replay do not issue hidden-tab alerts.
 
 The payoff laboratory uses signed quantities (positive buys; negative sells), a 100 multiplier, premiums in index points and expiration intrinsic value. Its P/L excludes fees, slippage and interim Greek changes. It does not send orders.
@@ -98,3 +123,12 @@ Run `npm test`, `npm run typecheck` and `npm run build`. See [feature parity](da
 The strike-structure panel switches between Gamma and open interest, with call, net/total, and put columns across up to 21 strikes nearest a 25-point SPX anchor. The nearest strike is marked when an eligible SPX anchor exists. Gamma is the conventional call-positive / put-negative exposure proxy in dollars per 1% SPX move, not observed dealer inventory. OI is unsigned contracts and can remain available without gamma or a cash anchor. There are no vanna or charm modes.
 
 Missing or duplicate legs leave the combined cell unknown. Gamma requires a spot and contract snapshot within two minutes of the selected cutoff, eligible gamma timestamps, and timestamped OI available by that cutoff. OI without a verified as-of timestamp is withheld. Replay uses its selected cutoff; synthetic mode uses invented, labeled inputs. Shading is relative to the displayed window, and the snapshot cutoff is shown below the ladder. The panel is display-only and does not change alerts or forecasts.
+
+The gamma chart and ladder now share these strict pair checks. Their summary
+sums only complete eligible pairs in the displayed window, labels positive,
+negative or balanced proxy exposure, and shows the included-pair count. Missing
+pairs are omitted rather than treated as zero, and may change the sign.
+Positive proxy exposure is described as potentially dampening, and negative
+proxy exposure as potentially amplifying, only under the stated dealer-sign
+assumption. Neither is a price forecast or a verified full-chain dealer
+position. Open interest remains unsigned; its total is not a gamma reading.
