@@ -16,73 +16,91 @@ The hosted sample uses invented synthetic data and requires no login or API cred
 
 ## Dashboard walkthrough
 
-A captioned tour of the running dashboard, including the Gamma/OI ladder. **All prices, quotes, news, and OI shown are invented synthetic demo data.**
+A **50-second silent visual tour** of the updated dashboard, built from actual captures of its synthetic demonstration. It shows the full-width 5-minute chart, 1-minute switch, latest-observed-close badge, confirmation panels, Gamma/OI ladder and options laboratory. Captions sit in a separate band below the interface. Refreshed December 10, 2026.
+
+**All prices, quotes, Greeks, news and open interest shown are invented synthetic demo data. They are not historical market observations or trading results.**
 
 [**Watch or download the walkthrough (MP4)**](https://github.com/hlyall/spx-0dte-options-analysis-ml/raw/refs/heads/main/docs/media/dashboard-walkthrough.mp4)
 
-[![Animated dashboard walkthrough with explanatory overlays](docs/media/dashboard-walkthrough.gif)](https://github.com/hlyall/spx-0dte-options-analysis-ml/raw/refs/heads/main/docs/media/dashboard-walkthrough.mp4)
+[![Captioned 50-second tour of the synthetic companion dashboard](docs/media/dashboard-walkthrough.gif)](https://github.com/hlyall/spx-0dte-options-analysis-ml/raw/refs/heads/main/docs/media/dashboard-walkthrough.mp4)
 
-### Annotated section gallery
+### Captioned section gallery
 
-Click a screenshot to view it at full size. Each overlay explains the highlighted section.
+Click a screenshot to view it at full size. Each image contains an actual synthetic-dashboard capture and a separate explanatory caption band. A synthetic-data disclosure remains visible in every image.
 
 | Section | What it shows |
 |---|---|
-| [Overview](docs/screenshots/tour-overview.jpg) | Source identity, session controls, and market metrics |
-| [Session map & playbooks](docs/screenshots/tour-session-map.jpg) | Price structure, pattern checks, and previous detections |
-| [Premium, gamma & EMA](docs/screenshots/tour-premium-gamma-ema.jpg) | Premium behavior, exposure assumptions, and EMA retests |
-| [Network & news context](docs/screenshots/tour-network.jpg) | Sector relationships and news relevance |
+| [Overview](docs/screenshots/tour-overview.jpg) | Source identity, session controls and invented market metrics |
+| [Five-minute chart](docs/screenshots/tour-session-map.jpg) | Full-width completed candles and the latest-observed-close badge |
+| [One-minute chart](docs/screenshots/tour-chart-1m.jpg) | More display detail without changing the analytical input interval |
+| [Playbook & EMA](docs/screenshots/tour-playbook-ema.jpg) | Current/previous detections and the separate later-retest check |
+| [Premium & gamma](docs/screenshots/tour-premium-gamma-ema.jpg) | Premium behavior and explicitly assumed exposure context |
+| [Gamma ladder](docs/screenshots/tour-gamma-ladder.jpg) | Signed exposure proxy, included strike pairs and partial-coverage limits |
+| [Open-interest ladder](docs/screenshots/tour-oi-ladder.jpg) | Unsigned call, total and put inventory |
 | [Options laboratory](docs/screenshots/tour-options-laboratory.jpg) | Editable legs and educational expiration payoff |
-| [Gamma ladder](docs/screenshots/tour-gamma-ladder.jpg) | Call-positive / put-negative exposure proxy by strike |
-| [Open-interest ladder](docs/screenshots/tour-oi-ladder.jpg) | Unsigned call, total, and put inventory |
-| [Chain explorer](docs/screenshots/tour-chain.jpg) | Quotes, Greeks, IV, and open interest |
+| [Chain explorer](docs/screenshots/tour-chain.jpg) | Quotes, Greeks, IV and open interest with measurement limitations |
+| [Network & news context](docs/screenshots/tour-network.jpg) | Descriptive sector relationships and qualitative news relevance |
 
 <details>
-<summary>Price structure and playbooks</summary>
+<summary>Five-minute price chart</summary>
 
-![Price structure and playbooks — synthetic demo with explanatory overlay](docs/screenshots/tour-session-map.jpg)
+![Five-minute completed candles and latest-observed-close badge — synthetic demo with a separate caption band](docs/screenshots/tour-session-map.jpg)
 
 </details>
 
 <details>
-<summary>Premium behavior, gamma proxy, and EMA</summary>
+<summary>One-minute price chart</summary>
 
-![Premium behavior, gamma proxy, and EMA — synthetic demo with explanatory overlay](docs/screenshots/tour-premium-gamma-ema.jpg)
-
-</details>
-
-<details>
-<summary>Market network and news context</summary>
-
-![Market network and news context — synthetic demo with explanatory overlay](docs/screenshots/tour-network.jpg)
+![One-minute chart detail — synthetic demo with a separate caption band](docs/screenshots/tour-chart-1m.jpg)
 
 </details>
 
 <details>
-<summary>Options payoff laboratory</summary>
+<summary>Playbook detections and EMA retests</summary>
 
-![Options payoff laboratory — synthetic demo with explanatory overlay](docs/screenshots/tour-options-laboratory.jpg)
+![Playbook detections and separate EMA confirmation — synthetic demo with a separate caption band](docs/screenshots/tour-playbook-ema.jpg)
+
+</details>
+
+<details>
+<summary>Premium behavior and gamma proxy</summary>
+
+![Premium behavior and assumed gamma proxy — synthetic demo with a separate caption band](docs/screenshots/tour-premium-gamma-ema.jpg)
 
 </details>
 
 <details>
 <summary>Gamma exposure ladder</summary>
 
-![Gamma exposure ladder — synthetic demo with explanatory overlay](docs/screenshots/tour-gamma-ladder.jpg)
+![Gamma exposure proxy and included-pair coverage — synthetic demo with a separate caption band](docs/screenshots/tour-gamma-ladder.jpg)
 
 </details>
 
 <details>
 <summary>Open-interest ladder</summary>
 
-![Open-interest ladder — synthetic demo with explanatory overlay](docs/screenshots/tour-oi-ladder.jpg)
+![Unsigned open-interest ladder — synthetic demo with a separate caption band](docs/screenshots/tour-oi-ladder.jpg)
+
+</details>
+
+<details>
+<summary>Options payoff laboratory</summary>
+
+![Educational expiration-payoff laboratory — synthetic demo with a separate caption band](docs/screenshots/tour-options-laboratory.jpg)
 
 </details>
 
 <details>
 <summary>Same-expiry chain explorer</summary>
 
-![Same-expiry chain explorer — synthetic demo with explanatory overlay](docs/screenshots/tour-chain.jpg)
+![Same-expiry chain and measurement limitations — synthetic demo with a separate caption band](docs/screenshots/tour-chain.jpg)
+
+</details>
+
+<details>
+<summary>Market network and news context</summary>
+
+![Descriptive market connections and qualitative news relevance — synthetic demo with a separate caption band](docs/screenshots/tour-network.jpg)
 
 </details>
 
